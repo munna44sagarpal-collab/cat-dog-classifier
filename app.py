@@ -1,7 +1,7 @@
 """Streamlit app: next-word generation with a trained LSTM (CampusX DSMP FAQ model)."""
 import pickle
 from pathlib import Path
-
+from tensorflow.keras.preprocessing.text import Tokenizer
 import numpy as np
 import streamlit as st
 
@@ -38,7 +38,20 @@ def load_artifacts():
             _classify(pickle.load(f), found)
 
     # 2) Optional: native Keras model file, if you saved one as well
-   
+    if "model" not in found:
+        for pattern in ("*.keras", "*.h5"):
+            for p in MODEL_DIR.glob(pattern):
+                from tensorflow.keras.models import load_model
+                found["model"] = load_model(p)
+                break
+
+    missing = [k for k in ("model", "tokenizer") if k not in found]
+    if missing:
+        raise FileNotFoundError(
+            f"Could not find: {', '.join(missing)}. Put your .pkl file(s) in the 'model/' folder."
+        )
+
+    model, tokenizer = found["model"], found["tokenizer"]
 
     # Sequence length the model expects
     try:
