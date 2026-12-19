@@ -1,0 +1,5 @@
+streamlit>=1.35
+numpy
+# Use the SAME TensorFlow version you trained with (run `import tensorflow as tf; print(tf.__version__)`
+# in your notebook) so the pickle loads cleanly. Example: tensorflow-cpu==2.15.0
+tensorflow-cpu>=2.15,<2.20
