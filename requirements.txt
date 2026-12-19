@@ -1,5 +1,4 @@
-streamlit
-numpy
-tensorflow<2.16
-keras-preprocessing
-gunicorn
+streamlit==1.41.1
+numpy==1.26.4
+tensorflow-cpu==2.15.1
+keras-preprocessing==1.1.2
