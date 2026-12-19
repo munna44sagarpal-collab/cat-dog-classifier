@@ -1,7 +1,6 @@
 """Streamlit app: next-word generation with a trained LSTM (CampusX DSMP FAQ model)."""
 import pickle
 from pathlib import Path
-from tensorflow.keras.preprocessing.text import Tokenizer
 
 import numpy as np
 import streamlit as st
