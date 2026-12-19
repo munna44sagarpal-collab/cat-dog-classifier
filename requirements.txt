@@ -2,3 +2,4 @@ streamlit
 numpy
 tensorflow<2.16
 keras-preprocessing
+gunicorn
